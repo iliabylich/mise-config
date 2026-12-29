@@ -1,0 +1,14 @@
+["gh-action:outdated"]
+hide = true
+tools = { arbitre = "latest" }
+run = "arbitre update --check"
+
+["gh-action:update"]
+hide = true
+tools = { arbitre = "latest" }
+run = "arbitre update --apply"
+
+["gh-action:lint"]
+hide = true
+tools = { arbitre = "latest" }
+run = "arbitre -i unpinned-uses"

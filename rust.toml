@@ -1,0 +1,48 @@
+["cargo:build"]
+hide = true
+run = "cargo build"
+
+["cargo:clean"]
+hide = true
+run = "cargo clean"
+
+["cargo:fmt"]
+hide = true
+run = "cargo fmt"
+
+["cargo:clippy"]
+hide = true
+run = "cargo clippy"
+
+["cargo:test"]
+hide = true
+run = "cargo test"
+
+["cargo:outdated"]
+hide = true
+tools = { "cargo:cargo-outdated" = "latest" }
+run = "cargo outdated"
+
+["cargo:update"]
+hide = true
+run = "cargo update"
+
+["cargo:watch"]
+hide = true
+tools = { "cargo:cargo-watch" = "latest" }
+run = "cargo watch"
+
+["cargo:deb"]
+hide = true
+tools = { "cargo:cargo-deb" = "latest" }
+run = "cargo deb"
+
+["cargo:ndk"]
+hide = true
+tools = { "cargo:cargo-ndk" = "latest" }
+run = "cargo ndk"
+
+["cargo:cbindgen"]
+hide = true
+tools = { "cargo:cbindgen" = "latest" }
+run = "cbindgen"

@@ -1,0 +1,30 @@
+["macos:xcodegen"]
+hide = true
+tools = { xcodegen = "latest" }
+run = "xcodegen generate --use-cache"
+
+["macos:build:debug"]
+hide = true
+depends = ["macos:xcodegen"]
+run = "xcodebuild -quiet -configuration Debug"
+
+["macos:build:release"]
+hide = true
+depends = ["macos:xcodegen"]
+usage = 'flag "--version <version>" required=#true help="Release version in MAJOR.MINOR.PATCH format"'
+run = 'xcodebuild -quiet -configuration Release MARKETING_VERSION="{{usage.version}}"'
+
+["macos:dmg"]
+hide = true
+usage = '''
+flag "--app <app>" required=#true help="Path to the .app bundle"
+flag "--out <out>" required=#true help="Path to write the .dmg to"
+'''
+run = '''
+app="{{usage.app}}"
+root="$(mktemp -d)"
+trap 'rm -rf "$root"' EXIT
+cp -R "$app" "$root/"
+ln -s /Applications "$root/Applications"
+hdiutil create -volname "$(basename "$app" .app)" -srcfolder "$root" -ov -format UDZO "{{usage.out}}"
+'''
